@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlana: one format, every agent</title>
+  <meta name="description" content="Write skills, subagents, hooks and MCP servers once and install them into Cursor, Claude Code, Codex, Gemini CLI, Antigravity, OpenCode and more, with a plan before every change.">
+  <meta property="og:title" content="Atlana: one format, every agent">
+  <meta property="og:description" content="Write skills, subagents, hooks and MCP servers once. Install them into every AI coding agent, safely.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atlana-ai-hq.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="Atlana home"><img src="favicon.svg" alt="" width="22" height="22"> atlana</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#agents">Agents</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/atlana-ai-hq/atlana">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Open format · Go CLI · MIT</p>
+      <h1>One format,<br>every agent.</h1>
+      <p class="lede">Write your skills, subagents, hooks and MCP servers once. Atlana installs them into Cursor, Claude Code, Codex, Gemini CLI, Antigravity, OpenCode and more, shows you the plan first, and knows exactly what to remove later.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install">Get started</a>
+        <a class="btn" href="https://github.com/atlana-ai-hq/atlana">View on GitHub</a>
+      </div>
+      <figure class="term" aria-label="Example: installing a pack">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+<pre><code><span class="p">$</span> atlana install packs/hello --dry-run
+Plano: Instalar hello@0.1.0 (escopo user)
+  <span class="g">criar</span>     [cursor/skills] ~/.cursor/skills/conventional-commit-message/SKILL.md
+  <span class="g">criar</span>     [claude/skills] ~/.claude/skills/conventional-commit-message/SKILL.md
+  <span class="g">criar</span>     [gemini/skills] ~/.gemini/skills/conventional-commit-message/SKILL.md
+Resumo: 3 criar · lock: ~/.config/atlana/atlana.lock</code></pre>
+      </figure>
+    </section>
+
+    <section class="wrap problem">
+      <h2>Every agent wants the same things in a different place</h2>
+      <p>A skill lives in <code>.claude/skills</code>, <code>.cursor/skills</code> and <code>.agents/skills</code>. A subagent is Markdown in one agent and TOML in another. MCP servers hide inside configs you also edit by hand. Keeping them in sync means copying files and hoping you remember where they went.</p>
+    </section>
+
+    <section id="how" class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Write a pack</h3>
+          <p>A folder with a small <code>atlana.yaml</code>. Skills use the <a href="https://agentskills.io">Agent Skills</a> standard, rules are plain Markdown, and MCP uses <code>mcp.json</code>. Atlana only adds a portable format for subagents, hooks and commands.</p>
+        </li>
+        <li>
+          <h3>See the plan</h3>
+          <p>Each agent has an adapter that translates the pack into its own paths and formats. <code>--dry-run</code> lists every file and config entry before anything changes, including conflicts with files you already have.</p>
+        </li>
+        <li>
+          <h3>Install, check, remove</h3>
+          <p>Everything goes into an <code>atlana.lock</code> with a hash per file. <code>status</code> tells you what someone edited, and <code>uninstall</code> removes exactly what Atlana wrote and nothing else.</p>
+        </li>
+      </ol>
+      <pre class="code"><code><span class="c"># packs/hello/atlana.yaml</span>
+apiVersion: atlana/v1
+kind: Pack
+name: hello
+version: 0.1.0
+description: Example pack with one generic skill.
+license: MIT
+modules:
+  skills: [conventional-commit-message]</code></pre>
+    </section>
+
+    <section class="wrap safety">
+      <h2>Safe by design</h2>
+      <ul class="cards">
+        <li><h3>Never overwrites your files</h3><p>A file that isn't in the lock with the same hash is a conflict, not a target. Atlana stops and tells you.</p></li>
+        <li><h3>Merges configs, doesn't replace them</h3><p>MCP servers and hooks are merged into JSON and TOML configs. The rest of the file stays exactly as it was.</p></li>
+        <li><h3>No secrets in packs</h3><p>MCP <code>env</code> and <code>headers</code> only accept <code>${VAR}</code>. A literal token fails <code>atlana validate</code>.</p></li>
+        <li><h3>Hooks only when you ask</h3><p>Hooks run commands on your machine, so they install only with <code>--only hooks</code>, through one dispatcher that works the same in every agent.</p></li>
+      </ul>
+    </section>
+
+    <section id="agents" class="wrap">
+      <h2>Supported agents</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th scope="col">Agent</th><th scope="col">Skills</th><th scope="col">Rules</th><th scope="col">Subagents</th><th scope="col">Hooks</th><th scope="col">MCP</th><th scope="col">Commands</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><th scope="row">Cursor</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">fallback</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><th scope="row">Codex CLI</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">fallback</td><td class="y">✓</td><td class="n">as skills</td></tr>
+            <tr><th scope="row">Gemini CLI</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><th scope="row">Antigravity</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><th scope="row">OpenCode</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><th scope="row">Crush</th><td class="y">✓</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+            <tr><th scope="row">Grok Bot</th><td class="y">export</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">“fallback” means the hook becomes a rule or is skipped, as the pack decides. Details per agent are in the <a href="https://github.com/atlana-ai-hq/atlana#supported-agents">README</a>.</p>
+    </section>
+
+    <section id="install" class="wrap">
+      <h2>Install</h2>
+      <p>With Go 1.24 or newer, on macOS, Linux or Windows:</p>
+      <pre class="code copy"><code>go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest</code><button type="button" data-copy="go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest">Copy</button></pre>
+      <p>Then see which agents you have and try the example pack:</p>
+      <pre class="code"><code>atlana doctor
+atlana install packs/hello --dry-run</code></pre>
+      <p class="note">On Linux and Windows you can also use the <a href="https://github.com/atlana-ai-hq/atlana/releases/latest">release binaries</a>. On macOS, use <code>go install</code> for now: the release binary isn't signed by Apple yet.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Atlana is open source under the MIT license.</p>
+    <p><a href="https://github.com/atlana-ai-hq/atlana">GitHub</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/spec/README.md">Spec</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/atlana-ai-hq/atlana/releases">Releases</a></p>
+  </footer>
+
+  <script>
+    for (const b of document.querySelectorAll('[data-copy]')) {
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+        catch { b.textContent = 'Select and copy'; }
+        setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
