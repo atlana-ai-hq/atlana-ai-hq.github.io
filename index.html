@@ -27,7 +27,8 @@
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#agents">Agents</a>
-        <a href="#install">Install</a>
+        <a href="#start">Get started</a>
+        <a href="#guides">Guides</a>
         <a class="nav-gh" href="https://github.com/atlana-ai-hq/atlana">GitHub</a>
       </nav>
     </div>
@@ -40,11 +41,11 @@
         <h1>One format,<br><span class="shine">every agent.</span></h1>
         <p class="lede">Write your skills, subagents, hooks and MCP servers once. Atlana installs them into Cursor, Claude Code, Codex, Antigravity, OpenCode and more, shows you the plan first, and knows exactly what to remove later.</p>
         <div class="cta">
-          <a class="btn primary" href="#install">Get started</a>
+          <a class="btn primary" href="#start">Get started</a>
           <a class="btn" href="https://github.com/atlana-ai-hq/atlana">View on GitHub</a>
         </div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art" id="orb">
         <img src="assets/orb-hero.png" width="880" height="880" alt="The Atlana logo: a glass orb of water circled by rings of smaller orbs">
       </div>
     </section>
@@ -122,14 +123,75 @@ modules:
       <p class="note">“fallback” means the hook becomes a rule or is skipped, as the pack decides. Details per agent are in the <a href="https://github.com/atlana-ai-hq/atlana#supported-agents">README</a>.</p>
     </section>
 
-    <section id="install" class="wrap install">
-      <h2>Install</h2>
-      <p>With Go 1.24 or newer, on macOS, Linux or Windows:</p>
-      <pre class="code copy"><code>go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest</code><button type="button" data-copy="go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest">Copy</button></pre>
-      <p>Then see which agents you have and try the example pack:</p>
-      <pre class="code"><code>atlana doctor
-atlana install packs/hello --dry-run</code></pre>
-      <p class="note">On Linux and Windows you can also use the <a href="https://github.com/atlana-ai-hq/atlana/releases/latest">release binaries</a>. On macOS, use <code>go install</code> for now: the release binary isn't signed by Apple yet.</p>
+    <section id="start" class="wrap start">
+      <h2>Get started</h2>
+      <p class="note">Five minutes from nothing to a pack installed in your agents. Every command that changes files shows the plan first.</p>
+      <ol class="walk">
+        <li>
+          <h3>Install the CLI</h3>
+          <p>With Go 1.24 or newer, on macOS, Linux or Windows:</p>
+          <pre class="code copy"><code>go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest</code><button type="button" data-copy="go install github.com/atlana-ai-hq/atlana/cmd/atlana@latest">Copy</button></pre>
+          <p class="note">On Linux and Windows you can also use the <a href="https://github.com/atlana-ai-hq/atlana/releases/latest">release binaries</a>. On macOS, use <code>go install</code> for now: the release binary isn't signed by Apple yet.</p>
+        </li>
+        <li>
+          <h3>See which agents you have</h3>
+          <pre class="code"><code>atlana doctor</code></pre>
+          <p>It lists the agents it found and what each one supports: skills, rules, subagents, hooks, MCP and commands.</p>
+        </li>
+        <li>
+          <h3>Write a small pack</h3>
+          <p>A pack is a folder. This one has a single skill:</p>
+          <pre class="code"><code><span class="c"># my-pack/atlana.yaml</span>
+apiVersion: atlana/v1
+kind: Pack
+name: my-pack
+version: 0.1.0
+description: My first pack.
+license: MIT
+modules:
+  skills: [review-checklist]</code></pre>
+          <pre class="code"><code><span class="c"># my-pack/skills/review-checklist/SKILL.md</span>
+---
+name: review-checklist
+description: Use when reviewing a pull request, to go through a short checklist.
+---
+
+Check tests, error handling and naming before approving.</code></pre>
+          <pre class="code"><code>atlana validate my-pack</code></pre>
+        </li>
+        <li>
+          <h3>Look at the plan, then install</h3>
+          <pre class="code"><code>atlana install my-pack --dry-run          <span class="c"># only shows what would change</span>
+atlana install my-pack                    <span class="c"># shows the plan and asks before writing</span>
+atlana install my-pack --agent claude,cursor --scope project</code></pre>
+          <p>Hooks run commands on your machine, so they are installed only when you ask: <code>--only hooks</code>.</p>
+        </li>
+        <li>
+          <h3>Check, share and remove</h3>
+          <pre class="code"><code>atlana status                             <span class="c"># ok, edited or missing, per file</span>
+atlana install github:you/your-packs//my-pack@v0.1.0
+atlana build my-pack --target claude-plugin
+atlana uninstall my-pack                  <span class="c"># removes exactly what atlana wrote</span></code></pre>
+          <p>Private repos work through your own <code>gh auth login</code> or SSH, with no token in any file.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="guides" class="wrap">
+      <h2>Guides</h2>
+      <ul class="cards">
+        <li>
+          <h3><a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/authoring.md">Write a pack</a></h3>
+          <p>Every module explained (skills, rules, subagents, hooks, commands and MCP), how to test before publishing, and how to share a pack from a git repo.</p>
+          <p class="links"><a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/authoring.md">Read the guide</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/authoring.pt-BR.md" hreflang="pt-BR">Português</a></p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/migration.md">Move what you already have</a></h3>
+          <p>Gather the skills, rules, subagents and MCP servers already spread across <code>.claude/</code>, <code>.cursor/</code>, <code>.codex/</code> and Antigravity into one pack.</p>
+          <p class="links"><a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/migration.md">Read the guide</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/migration.pt-BR.md" hreflang="pt-BR">Português</a></p>
+        </li>
+      </ul>
+      <p class="note">The full format is in the <a href="https://github.com/atlana-ai-hq/atlana/blob/main/spec/README.md">spec</a>, and every command is listed by <code>atlana help</code>.</p>
     </section>
   </main>
 
@@ -138,6 +200,7 @@ atlana install packs/hello --dry-run</code></pre>
     <p><a href="https://github.com/atlana-ai-hq/atlana">GitHub</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/spec/README.md">Spec</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/atlana-ai-hq/atlana/releases">Releases</a></p>
   </footer>
 
+  <script src="orb.js" defer></script>
   <script>
     for (const b of document.querySelectorAll('[data-copy]')) {
       b.addEventListener('click', async () => {
