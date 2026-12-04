@@ -9,12 +9,16 @@
   <meta property="og:description" content="Write skills, subagents, hooks and MCP servers once. Install them into every AI coding agent, safely.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://atlana-ai-hq.github.io/">
-  <meta property="og:image" content="https://atlana-ai-hq.github.io/assets/logo-1024.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://atlana-ai-hq.github.io/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The atlana logo: a planet with rings">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0a0350">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="assets/logo-small.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/logo-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +27,7 @@
 
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="./" aria-label="Atlana home"><img src="assets/favicon-64.png" alt="" width="28" height="28"> atlana</a>
+      <a class="brand" href="./" aria-label="Atlana home"><img src="assets/logo-small.svg" alt="" width="28" height="28"> atlana</a>
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#agents">Agents</a>
@@ -45,8 +49,37 @@
           <a class="btn" href="https://github.com/atlana-ai-hq/atlana">View on GitHub</a>
         </div>
       </div>
-      <div class="hero-art" id="orb">
-        <img src="assets/orb-hero.png" width="880" height="880" alt="The Atlana logo: a glass orb of water circled by rings of smaller orbs">
+      <div class="hero-art" id="planet">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="The atlana logo: a planet with rings">
+          <defs>
+            <clipPath id="h-planet"><circle cx="256" cy="256" r="150"/></clipPath>
+            <linearGradient id="h-bandg" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(-10 .5 .5)"><stop offset="0" stop-color="#6f4bff"/><stop offset="0.18" stop-color="#5a3ae6"/><stop offset="0.3" stop-color="#7b5cff"/><stop offset="0.42" stop-color="#4a2fcf"/><stop offset="0.55" stop-color="#6040ee"/><stop offset="0.66" stop-color="#3b25b3"/><stop offset="0.8" stop-color="#5235d9"/><stop offset="1" stop-color="#2b1d8f"/></linearGradient>
+            <radialGradient id="h-shade" cx="0.34" cy="0.30" r="0.85">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+              <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="0.85" stop-color="#0b0820" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#0b0820" stop-opacity="0.65"/>
+            </radialGradient>
+            <linearGradient id="h-ringg" gradientUnits="userSpaceOnUse" x1="-240" y1="0" x2="240" y2="0">
+              <stop offset="0" stop-color="#c9b8ff"/><stop offset="0.5" stop-color="#f1ecff"/><stop offset="1" stop-color="#c9b8ff"/>
+            </linearGradient>
+            <filter id="h-tex" x="0" y="0" width="100%" height="100%">
+              <feTurbulence stitchTiles="stitch" type="fractalNoise" baseFrequency="0.014 0.1" numOctaves="4" seed="7"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.35 -0.158"/>
+              <feComposite in2="SourceGraphic" operator="in"/>
+            </filter>
+            <pattern id="h-texp" patternUnits="userSpaceOnUse" x="0" y="0" width="320" height="320">
+              <rect width="320" height="320" filter="url(#h-tex)"/>
+            </pattern>
+          </defs>
+          <g transform="translate(256 256) rotate(-10) scale(1 0.34)" fill="none"><circle r="240" stroke="url(#h-ringg)" stroke-width="18" opacity="1"/><circle r="212" stroke="url(#h-ringg)" stroke-width="30" opacity="0.95"/><circle r="184" stroke="url(#h-ringg)" stroke-width="18" opacity="0.75"/></g>
+          <circle cx="256" cy="256" r="150" fill="url(#h-bandg)"/>
+          <rect x="96" y="96" width="320" height="320" fill="url(#h-texp)" clip-path="url(#h-planet)" transform="rotate(-10 256 256)" style="mix-blend-mode:soft-light"/>
+          <g clip-path="url(#h-planet)"><g transform="translate(256 272) rotate(-10) scale(1 0.34)" fill="none"><path d="M -240 0 A 240 240 0 0 0 240 0" stroke="#0b0820" stroke-width="18" opacity="0.4"/><path d="M -212 0 A 212 212 0 0 0 212 0" stroke="#0b0820" stroke-width="30" opacity="0.4"/><path d="M -184 0 A 184 184 0 0 0 184 0" stroke="#0b0820" stroke-width="18" opacity="0.4"/></g></g>
+          <circle cx="256" cy="256" r="150" fill="url(#h-shade)"/>
+          <circle cx="256" cy="256" r="148.5" fill="none" stroke="#c9b8ff" stroke-opacity="0.55" stroke-width="3"/>
+          <g transform="translate(256 256) rotate(-10) scale(1 0.34)" fill="none"><path d="M -240 0 A 240 240 0 0 0 240 0" stroke="url(#h-ringg)" stroke-width="18" opacity="1"/><path d="M -212 0 A 212 212 0 0 0 212 0" stroke="url(#h-ringg)" stroke-width="30" opacity="0.95"/><path d="M -184 0 A 184 184 0 0 0 184 0" stroke="url(#h-ringg)" stroke-width="18" opacity="0.75"/></g>
+        </svg>
       </div>
     </section>
 
@@ -196,11 +229,11 @@ atlana uninstall my-pack                  <span class="c"># removes exactly what
   </main>
 
   <footer class="wrap foot">
-    <p><img src="assets/favicon-32.png" alt="" width="20" height="20"> Atlana is open source under the MIT license.</p>
+    <p><img src="assets/logo-small.svg" alt="" width="20" height="20"> Atlana is open source under the MIT license.</p>
     <p><a href="https://github.com/atlana-ai-hq/atlana">GitHub</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/spec/README.md">Spec</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/atlana-ai-hq/atlana/releases">Releases</a></p>
   </footer>
 
-  <script src="orb.js" defer></script>
+  <script src="planet.js" defer></script>
   <script>
     for (const b of document.querySelectorAll('[data-copy]')) {
       b.addEventListener('click', async () => {
