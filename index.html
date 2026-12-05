@@ -132,11 +132,11 @@ Summary: 3 create · lock: ~/.config/atlana/atlana.lock</code></pre>
         </li>
         <li>
           <h3>See the plan</h3>
-          <p>Each agent has an adapter that translates the pack into its own paths and formats. <code>--dry-run</code> lists every file and config entry before anything changes, including conflicts with files you already have.</p>
+          <p>Each agent has an adapter that translates the pack into its own paths and formats. <code>--dry-run</code> lists every file and config entry before anything changes, including conflicts with files you already have. <code>atlana validate</code> checks packs and moon folders before you share them.</p>
         </li>
         <li>
           <h3>Install, check, remove</h3>
-          <p>Everything goes into an <code>atlana.lock</code> with a hash per file. <code>status</code> tells you what someone edited, and <code>uninstall</code> removes exactly what Atlana wrote and nothing else.</p>
+          <p>Everything goes into an <code>atlana.lock</code> with a hash per file. <code>status</code> tells you what someone edited, and <code>uninstall</code> removes exactly what Atlana wrote and nothing else. Shared catalogues run <code>atlana constellations check</code> on every pull request.</p>
         </li>
       </ol>
       <pre class="code"><code><span class="c"># packs/hello/atlana.yaml</span>
@@ -262,6 +262,13 @@ atlana install my-pack --agent claude,cursor --scope project</code></pre>
           <p>Hooks run commands on your machine, so they are installed only when you ask: <code>--only hooks</code>.</p>
         </li>
         <li>
+          <h3>Find shared packs</h3>
+          <p>The <a href="https://github.com/atlana-ai-hq/constellations">Constellations</a> catalogue lists packs and moons others share. Search it, then install an entry by its name:</p>
+          <pre class="code"><code>atlana constellations search review       <span class="c"># matches names, descriptions and tags</span>
+atlana install &lt;name&gt; --dry-run           <span class="c"># the plan shows the source first</span></code></pre>
+          <p>Entries are untrusted, so the plan names the repo and ref before anything is written.</p>
+        </li>
+        <li>
           <h3>Check, share and remove</h3>
           <pre class="code"><code>atlana status                             <span class="c"># ok, edited or missing, per file</span>
 atlana install github:you/your-packs//my-pack@v0.1.0
@@ -270,6 +277,19 @@ atlana uninstall my-pack                  <span class="c"># removes exactly what
           <p>Private repos work through your own <code>gh auth login</code> or SSH, with no token in any file.</p>
         </li>
       </ol>
+    </section>
+
+    <section id="mcp" class="wrap">
+      <h2>Use atlana from your agent</h2>
+      <p class="note"><code>atlana mcp</code> is an MCP server over stdio. Its tools only read and plan: <code>doctor</code>, <code>validate</code>, <code>status</code>, <code>plan_install</code>, <code>plan_uninstall</code>, <code>registry_list</code> and <code>scan</code>. Applying a plan is always your step in the terminal.</p>
+      <pre class="code"><code><span class="c"># register it in every detected agent that takes MCP</span>
+atlana install github:atlana-ai-hq/atlana//packs/atlana-mcp@v0.1.11 --only mcp</code></pre>
+      <p class="note">Or add it by hand, for example in <code>.mcp.json</code>:</p>
+      <pre class="code"><code>{
+  "mcpServers": {
+    "atlana": { "command": "atlana", "args": ["mcp"] }
+  }
+}</code></pre>
     </section>
 
     <section id="guides" class="wrap">
@@ -284,6 +304,11 @@ atlana uninstall my-pack                  <span class="c"># removes exactly what
           <h3><a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/migration.md">Move what you already have</a></h3>
           <p>Gather the skills, rules, subagents and MCP servers already spread across <code>.claude/</code>, <code>.cursor/</code>, <code>.codex/</code> and Antigravity into one pack.</p>
           <p class="links"><a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/migration.md">Read the guide</a> · <a href="https://github.com/atlana-ai-hq/atlana/blob/main/docs/migration.pt-BR.md" hreflang="pt-BR">Português</a></p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/atlana-ai-hq/constellations-template">Start a team catalogue</a></h3>
+          <p>Share packs inside your team: a catalogue repo from the template, checked on every pull request, installed by name.</p>
+          <p class="links"><a href="https://github.com/atlana-ai-hq/constellations-template">Template</a> · <a href="https://github.com/atlana-ai-hq/constellations">Public catalogue</a></p>
         </li>
       </ul>
       <p class="note">The full format is in the <a href="https://github.com/atlana-ai-hq/atlana/blob/main/spec/README.md">spec</a>, and every command is listed by <code>atlana help</code>.</p>
