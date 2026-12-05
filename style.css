@@ -117,8 +117,6 @@ pre.copy button:hover { background: rgba(138, 77, 255, .4); }
 .cards p.links { margin-top: 14px; font-size: 15px; }
 
 .eco-cards { grid-template-columns: repeat(3, 1fr); }
-.tag { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); border: 1px solid rgba(180, 155, 255, .4); border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
-.cards p.muted { color: #8c84bd; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
