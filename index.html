@@ -108,26 +108,54 @@ Summary: 3 create · lock: ~/.config/atlana/atlana.lock</code></pre>
         <svg viewBox="0 0 720 300" role="img" aria-labelledby="eco-t">
           <title id="eco-t">atlana is the planet in the middle. Moons orbit it, and a constellation of linked stars shows the shared catalogue.</title>
           <defs>
-            <radialGradient id="e-pl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9d85ff"/><stop offset=".6" stop-color="#5a3ae6"/><stop offset="1" stop-color="#2b1d8f"/></radialGradient>
-            <radialGradient id="e-mo" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e4dcff"/><stop offset="1" stop-color="#8a7bc8"/></radialGradient>
+    <clipPath id="e-planet"><circle cx="256" cy="256" r="150"/></clipPath>
+    <linearGradient id="e-bandg" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(-10 .5 .5)"><stop offset="0" stop-color="#6f4bff"/><stop offset="0.18" stop-color="#5a3ae6"/><stop offset="0.3" stop-color="#7b5cff"/><stop offset="0.42" stop-color="#4a2fcf"/><stop offset="0.55" stop-color="#6040ee"/><stop offset="0.66" stop-color="#3b25b3"/><stop offset="0.8" stop-color="#5235d9"/><stop offset="1" stop-color="#2b1d8f"/></linearGradient>
+    <radialGradient id="e-shade" cx="0.34" cy="0.30" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#0b0820" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0b0820" stop-opacity="0.65"/>
+    </radialGradient>
+    <linearGradient id="e-ringg" gradientUnits="userSpaceOnUse" x1="-240" y1="0" x2="240" y2="0">
+      <stop offset="0" stop-color="#c9b8ff"/><stop offset="0.5" stop-color="#f1ecff"/><stop offset="1" stop-color="#c9b8ff"/>
+    </linearGradient>
+    <filter id="e-tex" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.1" numOctaves="4" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.35 -0.158"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  
+            <clipPath id="e-sph"><circle cx="50" cy="50" r="48"/></clipPath>
+            <radialGradient id="e-sh" cx="0.34" cy="0.30" r="0.85"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="0.85" stop-color="#0b0820" stop-opacity="0.5"/><stop offset="1" stop-color="#0b0820" stop-opacity="0.7"/></radialGradient>
+            <radialGradient id="e-glow"><stop offset="0" stop-color="#d9ccff" stop-opacity=".55"/><stop offset="1" stop-color="#d9ccff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="e-moong" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(-10 .5 .5)"><stop offset="0" stop-color="#d9d2f2"/><stop offset="0.25" stop-color="#b7acd9"/><stop offset="0.45" stop-color="#cfc6ee"/><stop offset="0.6" stop-color="#9f93c9"/><stop offset="0.8" stop-color="#b9afdc"/><stop offset="1" stop-color="#7d72ad"/></linearGradient>
+            <filter id="e-moont" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.09" numOctaves="4" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.55 -0.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+            <symbol id="e-moon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#e-moong)"/><rect x="2" y="2" width="96" height="96" filter="url(#e-moont)" clip-path="url(#e-sph)" style="mix-blend-mode:soft-light"/><circle cx="50" cy="50" r="48" fill="url(#e-sh)"/><circle cx="50" cy="50" r="47.3" fill="none" stroke="#e4dcff" stroke-opacity=".5" stroke-width="1.4"/></symbol>
+            <linearGradient id="e-starg" x1="0" y1="0" x2="0" y2="1" gradientTransform="rotate(-10 .5 .5)"><stop offset="0" stop-color="#fff8e8"/><stop offset="0.35" stop-color="#f3e9ff"/><stop offset="0.7" stop-color="#d9c9ff"/><stop offset="1" stop-color="#b49bff"/></linearGradient>
+            <filter id="e-start" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.08 0.08" numOctaves="4" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.4 -0.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+            <symbol id="e-star" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="url(#e-starg)"/><rect x="2" y="2" width="96" height="96" filter="url(#e-start)" clip-path="url(#e-sph)" style="mix-blend-mode:soft-light"/><circle cx="50" cy="50" r="48" fill="url(#e-sh)"/><circle cx="50" cy="50" r="47.3" fill="none" stroke="#e4dcff" stroke-opacity=".5" stroke-width="1.4"/></symbol>
+            <symbol id="e-world" viewBox="0 0 512 512">
+  <g transform="translate(256 256) rotate(-10) scale(1 0.34)" fill="none"><circle r="240" stroke="url(#e-ringg)" stroke-width="18" opacity="1"/><circle r="212" stroke="url(#e-ringg)" stroke-width="30" opacity="0.95"/><circle r="184" stroke="url(#e-ringg)" stroke-width="18" opacity="0.75"/></g>
+  <circle cx="256" cy="256" r="150" fill="url(#e-bandg)"/>
+  <rect x="96" y="96" width="320" height="320" filter="url(#e-tex)" clip-path="url(#e-planet)" transform="rotate(-10 256 256)" style="mix-blend-mode:soft-light"/>
+  <g clip-path="url(#e-planet)"><g transform="translate(256 272) rotate(-10) scale(1 0.34)" fill="none"><path d="M -240 0 A 240 240 0 0 0 240 0" stroke="#0b0820" stroke-width="18" opacity="0.4"/><path d="M -212 0 A 212 212 0 0 0 212 0" stroke="#0b0820" stroke-width="30" opacity="0.4"/><path d="M -184 0 A 184 184 0 0 0 184 0" stroke="#0b0820" stroke-width="18" opacity="0.4"/></g></g>
+  <circle cx="256" cy="256" r="150" fill="url(#e-shade)"/>
+  <circle cx="256" cy="256" r="148.5" fill="none" stroke="#c9b8ff" stroke-opacity="0.55" stroke-width="3"/>
+  <g transform="translate(256 256) rotate(-10) scale(1 0.34)" fill="none"><path d="M -240 0 A 240 240 0 0 0 240 0" stroke="url(#e-ringg)" stroke-width="18" opacity="1"/><path d="M -212 0 A 212 212 0 0 0 212 0" stroke="url(#e-ringg)" stroke-width="30" opacity="0.95"/><path d="M -184 0 A 184 184 0 0 0 184 0" stroke="url(#e-ringg)" stroke-width="18" opacity="0.75"/></g>
+</symbol>
           </defs>
           <g fill="none" stroke="rgba(190,170,255,.28)" stroke-dasharray="3 6">
             <ellipse cx="230" cy="150" rx="150" ry="60"/>
             <ellipse cx="230" cy="150" rx="200" ry="92"/>
           </g>
-          <ellipse cx="230" cy="150" rx="88" ry="20" fill="none" stroke="#b49bff" stroke-width="5" opacity=".55"/>
-          <circle cx="230" cy="150" r="54" fill="url(#e-pl)"/>
-          <path d="M142 150 a88 20 0 0 0 176 0" fill="none" stroke="#d9ccff" stroke-width="5"/>
-          <circle cx="368" cy="126" r="13" fill="url(#e-mo)"/>
-          <circle cx="96" cy="196" r="10" fill="url(#e-mo)"/>
-          <circle cx="414" cy="182" r="8" fill="url(#e-mo)"/>
-          <g stroke="rgba(201,184,255,.55)" stroke-width="1.5">
+          <use href="#e-world" x="138" y="58" width="184" height="184"/>
+          <use href="#e-moon" x="353" y="111" width="30" height="30"/>
+          <use href="#e-moon" x="84" y="184" width="24" height="24"/>
+          <use href="#e-moon" x="404" y="172" width="20" height="20"/>
+          <g stroke="rgba(201,184,255,.5)" stroke-width="1.5" fill="none">
             <path d="M540 70 L600 110 L660 84 L690 150 L620 200 L560 176 Z M600 110 L620 200"/>
           </g>
-          <g fill="#eeeaff">
-            <circle cx="540" cy="70" r="4"/><circle cx="600" cy="110" r="5"/><circle cx="660" cy="84" r="3.5"/>
-            <circle cx="690" cy="150" r="4.5"/><circle cx="620" cy="200" r="4"/><circle cx="560" cy="176" r="3.5"/>
-          </g>
+          <circle cx="540" cy="70" r="18" fill="url(#e-glow)"/><use href="#e-star" x="534" y="64" width="12" height="12"/><circle cx="600" cy="110" r="24" fill="url(#e-glow)"/><use href="#e-star" x="592" y="102" width="16" height="16"/><circle cx="660" cy="84" r="16.5" fill="url(#e-glow)"/><use href="#e-star" x="654.5" y="78.5" width="11.0" height="11.0"/><circle cx="690" cy="150" r="21" fill="url(#e-glow)"/><use href="#e-star" x="683" y="143" width="14" height="14"/><circle cx="620" cy="200" r="18" fill="url(#e-glow)"/><use href="#e-star" x="614" y="194" width="12" height="12"/><circle cx="560" cy="176" r="16.5" fill="url(#e-glow)"/><use href="#e-star" x="554.5" y="170.5" width="11.0" height="11.0"/>
           <g font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#b2aadc" text-anchor="middle">
             <text x="230" y="270">atlana</text><text x="404" y="226">moons</text><text x="615" y="250">Constellations</text>
           </g>
