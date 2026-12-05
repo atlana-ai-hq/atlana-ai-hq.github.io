@@ -116,10 +116,14 @@ pre.copy button:hover { background: rgba(138, 77, 255, .4); }
 .cards h3 a:hover { text-decoration: underline; }
 .cards p.links { margin-top: 14px; font-size: 15px; }
 
+.eco-cards { grid-template-columns: repeat(3, 1fr); }
+.tag { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); border: 1px solid rgba(180, 155, 255, .4); border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+.cards p.muted { color: #8c84bd; }
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
   .hero-art { max-width: 420px; margin: 0 auto; order: -1; }
-  .steps, .cards { grid-template-columns: 1fr; }
+  .steps, .cards, .eco-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   nav a:not(.nav-gh) { display: none; }
