@@ -111,9 +111,9 @@ Summary: 3 create · lock: ~/.config/atlana/atlana.lock</code></pre>
           <p class="links"><a href="https://github.com/atlana-ai-hq/atlana">GitHub</a> · <a href="#start">Install</a></p>
         </li>
         <li>
-          <h3>moons <span class="tag">Coming soon</span></h3>
+          <h3><a href="https://atlana-ai-hq.github.io/atlana-moons/">moons</a></h3>
           <p>Small focused agents that orbit your project. Each moon carries its own skills, scripts and tools, and asks before it runs anything.</p>
-          <p class="links muted">Not public yet.</p>
+          <p class="links"><a href="https://atlana-ai-hq.github.io/atlana-moons/">Website</a> · <a href="https://github.com/atlana-ai-hq/atlana-moons">GitHub</a></p>
         </li>
         <li>
           <h3><a href="https://github.com/atlana-ai-hq/constellations">Constellations</a></h3>
@@ -206,7 +206,7 @@ JSON</code></pre>
         </li>
         <li>
           <h3>Add entries</h3>
-          <p>A pack goes in <code>packs/&lt;name&gt;/</code>. A moon is added with <code>moons publish --into</code> (moons is coming soon):</p>
+          <p>A pack goes in <code>packs/&lt;name&gt;/</code>. A moon is added with <code>moons publish --into</code> (with <a href="https://atlana-ai-hq.github.io/atlana-moons/">moons</a>):</p>
           <pre class="code"><code>moons publish &lt;moon&gt; --into your-catalogue --tags go,review --author you</code></pre>
           <p>Then open a pull request; the check runs before anything reaches <code>main</code>.</p>
         </li>
@@ -264,9 +264,16 @@ atlana install my-pack --agent claude,cursor --scope project</code></pre>
         <li>
           <h3>Find shared packs</h3>
           <p>The <a href="https://github.com/atlana-ai-hq/constellations">Constellations</a> catalogue lists packs and moons others share. Search it, then install an entry by its name:</p>
-          <pre class="code"><code>atlana constellations search review       <span class="c"># matches names, descriptions and tags</span>
+          <pre class="code"><code>atlana constellations search hello        <span class="c"># matches names, descriptions and tags</span>
 atlana install &lt;name&gt; --dry-run           <span class="c"># the plan shows the source first</span></code></pre>
           <p>Entries are untrusted, so the plan names the repo and ref before anything is written.</p>
+        </li>
+        <li>
+          <h3>Create a moon</h3>
+          <p>A moon is an agent for <a href="https://atlana-ai-hq.github.io/atlana-moons/">moons</a>. atlana writes its folder, checked before anything is written:</p>
+          <pre class="code"><code>atlana new moon reviewer --provider claude --purpose "Reviews pull requests." \
+  --task "Check tests, error handling and naming"</code></pre>
+          <p>It goes in <code>./.moons/moons/reviewer/</code>. <code>moons new</code> takes the same flags.</p>
         </li>
         <li>
           <h3>Check, share and remove</h3>
@@ -283,7 +290,7 @@ atlana uninstall my-pack                  <span class="c"># removes exactly what
       <h2>Use atlana from your agent</h2>
       <p class="note"><code>atlana mcp</code> is an MCP server over stdio. Its tools only read and plan: <code>doctor</code>, <code>validate</code>, <code>status</code>, <code>plan_install</code>, <code>plan_uninstall</code>, <code>registry_list</code> and <code>scan</code>. Applying a plan is always your step in the terminal.</p>
       <pre class="code"><code><span class="c"># register it in every detected agent that takes MCP</span>
-atlana install github:atlana-ai-hq/atlana//packs/atlana-mcp@v0.1.11 --only mcp</code></pre>
+atlana install github:atlana-ai-hq/atlana//packs/atlana-mcp@v0.1.12 --only mcp</code></pre>
       <p class="note">Or add it by hand, for example in <code>.mcp.json</code>:</p>
       <pre class="code"><code>{
   "mcpServers": {
